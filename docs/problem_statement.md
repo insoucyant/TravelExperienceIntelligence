@@ -2,7 +2,21 @@
 
 # 01. Background
 
+Online travel experience marketsplaces connect travelers with expereinces such as guided tours, cultural activities, outdoor adventures, sightseeing trips, and local events. 
 
+Information about these experiences is represented through a combination of structured attributes and unsctructured content, including:
+* Experience titles and descriptions
+* Destinations and attractions
+* Categories and themes
+* Pricing and duration
+* Customer reviews
+* Languages
+* Accessibility inforamtion
+* Traveler preferences
+
+Travelers, however, may express their requirements in natural language using a combination of explicit constraints, implicit preferences, and contextual inforamtion. 
+
+Connecting these requirements to relevant travel experiences is a complex informatio retrieval, representation, and decison-making problem.
 
 ---
 
