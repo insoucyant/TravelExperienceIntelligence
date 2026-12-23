@@ -104,7 +104,16 @@ The effectiveness of different retrieval and recommendation approaches must be a
 
 # 05. Project Objectives 
 
-
+The primary objective of Travel Experience Intelligence are to:
+1. Develop a structured representaion of travel experiences.
+2. Extract entities, attributes, and relationships from unstructured travel information using large language models.
+3. Construct a travel experience knowledge graph.
+4. Represent travel experiences using semantoc embeddings.
+5. Implement and compare keyword-based, vector-based, graph-based, and hybrid retrieval approaches.
+6. Develop a context-aware and cosntraint-aware ranking mechanism.
+7. Generate evidence-grounded explanations for recommended experiences.
+8. Establish a reproducible evaluation framework. 
+9. Investigate trade-offs between relevance, explainability, latency, and computational cost. 
 
 ---
 
