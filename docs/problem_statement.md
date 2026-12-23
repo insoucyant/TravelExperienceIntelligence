@@ -22,7 +22,13 @@ Connecting these requirements to relevant travel experiences is a complex inform
 
 # 02. Problem Statement 
 
+How can an intelligent travel experience discovery system understand natural language traveler intent, represent heterogeneous travel expereience information, and retrieve, rank, and recommend relevant experiences in an accurate, explainable, and context-aware manner? 
 
+The problem imviolves bridging the gap betwen how travelers express their needs and how travel experiences are represented within a marketplace. 
+
+Traditional keyword-based retrieval may struggle when relevant information is expressed using different terminology, distributed across multiple information sources, or linked through relationships taht are not explicitly represented. 
+
+Travel Experience Intelligence aims to investigate whether semantic represenations, knowledge graphs, large language models, and hybrid retrieval techniques can improve the quality of travel experience discovery. 
 
 ---
 
