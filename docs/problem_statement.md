@@ -65,11 +65,15 @@ An intelligent discovery syste should be able to :
 
 # 4.1 Traveler Intent Understanding 
 
+Natural language queries may contain ambiguity, multiple preferences, contextual information, and implicit requirements. 
 
+The system must identify relevant intent without introducing unsupported assumptions. 
 
 # 4.2 Heterogeneous Data Representation 
 
+Travel experience information may be distributed across structured attributes, descriptions, and customer reviews. 
 
+The system must integrate these information sources into a consistent representation.
 
 # 4.3 Semantic Understanding 
 
