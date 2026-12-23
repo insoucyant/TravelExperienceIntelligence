@@ -77,21 +77,28 @@ The system must integrate these information sources into a consistent representa
 
 # 4.3 Semantic Understanding 
 
+Travelers and experience providers amy describe similar concepts using different words.
 
+The system must identify conceptual similarity beyond exact word matching. 
 
 # 4.4 Relationship Discovery 
 
+Travel experiences are connected to destinations, attractions, activities, themes, traveler profiles, and other entities. 
 
+Representing and utilizing these realtionships may improve experience discovery.
 
 # 4.5 Constraint-Aware Retrieval and Ranking 
 
+Traveler requirements may include both mandatory constraints and flexible preferences. 
+The system must balance releavnce with constraint satisfaction. 
 
 # 4.6 Explainability and Reliability 
 
+Recommendations should be supported by available evidence. The system should avoid presenting inferred or missing information as established facts.
 
 # 4.7 Scientific Evaluation 
 
-
+The effectiveness of different retrieval and recommendation approaches must be assessed through reproducible requirements rather than subjective demonstartions alone.
 
 ---
 
