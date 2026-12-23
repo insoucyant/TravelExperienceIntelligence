@@ -34,6 +34,29 @@ Travel Experience Intelligence aims to investigate whether semantic represenatio
 
 # 03. Illustrative Use Case
 
+Consider a traveler searching for:
+
+I am visiting Rome with my parents. We are interested in history and architecture, but y father cannot walk for long periods. We prefer an English-speaking guide, and the activity should take less than four hours. 
+
+The request contains multiple dimensions of traveler intent:
+
+| Dimensions | Requirement |
+|---|---|
+| Destintion | Rome |
+| Interests | History and Architecture |
+| Traveler Context | Traveling with parents |
+| Accessibility | Limited walking |
+| Language | English
+| Duration | Less than four hours |
+
+An intelligent discovery syste should be able to :
+1. Identify the explicit and implicit requirements.
+2. Retrieve potentially relevant experiences 
+3. Identify relationships between experiences and traveler requirements.
+4. Distinguish mandatory constraints from flexible preferences.
+5. Rank experiences accroding to their relevance.
+6. Explain why specific experiences were recommended.
+7. Communicate uncertainty when information is missing or insufficient. 
 
 
 ---
