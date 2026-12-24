@@ -137,3 +137,18 @@ For each traveler query, the system should return:
 * Recommendation explanations.
 * Applicable uncertainties.
 
+# 7. Validation Criteria
+
+The inital system will be validated by examining whether:
+
+* Relevant experiences are successfully retrieved.
+* Mandatory traveler constraints are respected. 
+* Highly relevant experiences are ranked appropriately.
+* Explanations are supported by available experienced data.
+* Missing information is communicated rather than fabricated. 
+
+These scenarios constitute initial functional test cases. A larger, independently labeled dataset will be required for meaningful scientfic evaluation. 
+
+--- 
+
+
