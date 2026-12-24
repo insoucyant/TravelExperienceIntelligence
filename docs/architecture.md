@@ -202,3 +202,20 @@ The offline workflow produces:
 
 These artifacts are consumed by the online query-processing workflow. 
 
+# 6. Online Query Processing 
+
+The online workflow transforms a natural language traveler query into ranked and explainable travel experience recommendations. 
+
+## 6.1 Query Understanding 
+
+
+
+---
+
+# 14. Architecture Summary
+
+Travel Experience Inetlligence separates the representation o marketplace knowledge from the interpretation of traveler intent and teh selection of suitable experiences. 
+
+By combining modular retrieval approaches, structured knowledge, semantic representations, deterministic constraint handling, and evidence-grounded generation, the architecture provides a foundation for both intelligent experience discovery and reproducible scientific investigation. 
+
+---
