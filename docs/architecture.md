@@ -213,13 +213,56 @@ The online workflow transforms a natural language traveler query into ranked and
 
 # 7. Scientific Evaluation Architecture
 
+The evaluation workflow enables systematic comparison of alternative retrieval and ranking configurations.
 
+The architecture will support the following initial experimental configurations:
+
+| Configuration | Retreival Approach |
+|---|---|
+| Baseline A | TF-IDF |
+| Baseline B | BM25 |
+| Experiment A | Semantic retrieval |
+| Experiment B | Graph-based retrieval |
+| Experiment C | Hybrid lexical and semantic retrieval |
+| Experiment D | Hybrid lexical, semantic, and graph retrieval | 
+
+Where appropriate, the same constraint-validation and ranking policy will be applied across retrieval approaches to isolate the contribution of individual components.
+
+Separate experiments will evaluate the incremental contribution of constraint-aware ranking and LLM-based query understanding.
+
+The evaluation module will support:
+
+* Benchmark query loading.
+* Ground-truth relevance judgement loading.
+* Retrieval and ranking metric compuation.
+* Constraint violation analysis.
+* Information extraction evaluation.
+* Latency measurement.
+* Computational cost measurement.
+* Comparative result generation. 
+
+Detailed evaluation methodology will be documented in evaluation_framework.md.
 
 ---
 
 # 8. Component Architecture
 
-
+| Component | Responsibility |
+|---|---|
+| Configuration | Loading and validating system settings |
+| Schemas | Defined shared data contracts |
+| Ingestion | Loading raw marketplace information | 
+| Preprocessing | Vaidating and standardizing data |
+| LLM | Model integration and structured information extraction |
+| Knowledge Graph | Graph construction and relationship queries |
+| Embeddings | Vector representation and index management |  
+| Retrieval | Candidate retrieval and relevance-based ordering |
+| Ranking | Constraint validation and relevance-based ordering |
+| Recommendation | Coordinating experience discovery |
+| RAG | Evidence-grounded response generation |
+| Evaluation | Scientific experimentation and metric computation |
+| Pipelines | Workflow orchestration |
+| Utilities | Shared logging adn supporting functionality | 
 
 ---
 
