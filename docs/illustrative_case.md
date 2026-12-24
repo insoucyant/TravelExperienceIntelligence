@@ -10,4 +10,18 @@ All experiences, descriptions, prices, and attributes in this document are synth
 
 ---
 
-# 02
+# 02 Marketplace Inventory 
+
+Consider a hypothetical travel marketplace offering the following experiences in Rome. 
+
+| ID | Experience | Duration \(mins) | Price \(EUR) | Walking \intensity | Language |
+|---|---|---|---|---|---|
+| E001 | Colosseum Guided Walking Tour | 180 | 65 | High | English |
+| E002 | Ancient Rome Electric Golf Cart Tour | 150 | 90 | Low |English |
+| E003 | Vatican Museums and Sistine Chapel Tour | 240 | 85 | Moderate | English |
+| E004 | Traditional Italian Cooking Class | 180 | 75 | Low | English |
+| E005 | Rome Historical Evening Walking Tour | 120 | 45 | Moderate | English |
+
+---
+
+
