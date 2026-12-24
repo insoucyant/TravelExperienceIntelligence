@@ -132,26 +132,60 @@ The project will investigate the following research questions:
 
 # 07. Evaluation Framework 
 
+The system will be evaluted across several dimensions:
 
+| Dimension | Candidate Metrics |
+|---|---|
+| Information Extraction | Precision, Recall, F1 |
+| Retrieval Quality | Recall@K, Precision@K, MRR |
+| Ranking Quality | NDCG@K |
+| Constraint Satisfaction | Constraint Violation Rate | 
+| Explanation Quality | Faithfulness and evidence coverage |
+| System Perfromance | Latency and computational cost |
+
+Evaluation will use a combination of manually labeled queries, controlled synthetic scenarios, and reproducible benchmark datasets where available. 
 
 ---
 
 # 08. Initial Scope 
 
-
+The initial prototype will focus on:
+* A limited set of travel destinations
+* Publicly available or independently generated synthetic travel experience data
+* Natural language query understanding 
+* Knowledge graph construction
+* Semantic search
+* Hybrid retrieval 
+* Constraint-aware ranking 
+* Evidence-grounded explanations
+* Comparative evaluation of retrieval approaches
 
 ---
 
 # 09. Out of Scope
 
+The initial implementation will not attempt to address:
+* Real-time booking and payment processing 
+* Dynamic pricing 
+* production-scale deployment 
+* Real-time availability and inventory management 
+* Behavioral personalization using actual customer histories
+* Commercial marketplace integration
 
+These capabilities may be expected in future versions. 
 
 ---
 
 # 10. Expected Outcome
 
+The expected outcome is a scientifically evaluated, end-to-end prototype that demonstrates how structured knowledge, semantic representations, and large language model can support intelligent travel experience discovery. 
 
+The project will document its architectural decisions, experimental findings, limitations and opportunities for future development. 
 
 --- 
 
 # 11. Project Independence 
+
+Travel Experience Intelligence is an independent personal research and engineering project.
+
+It uses publicly available or independently generated synthetic datasets and does not rely on proprietary employer or client data, source code, confidential methodologies, or internal systems. 
