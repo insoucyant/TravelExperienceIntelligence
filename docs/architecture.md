@@ -208,9 +208,46 @@ The online workflow transforms a natural language traveler query into ranked and
 
 ## 6.1 Query Understanding 
 
+The query-understanding component extracts relevant information from the traveler query and available search context.
+
+The extracted information may include:
+
+* Destination.
+* Traveler interests.
+* Mandatory constraints.
+* Flexible preferences.
+* Traveler context.
+* Ambiguous or missing requirements.
+
+The output is a structured representation of traveler intent.
+
+Large language models may be used to generate this structured representation.
+
+Deterministic validation is applied to the extracted fields.
 
 ## 6.2 Candidate Retrieval
 
+The candidate retrieval layer identifies potentially relevant travel experiences.
+
+The architecture supports three primary retrieval approaches.
+
+### 6.2.1 Lexical Retrieval
+
+Lexical retrieval identifies relevant experiences using word-level matching between the traveler query and marketplace content.
+
+TF-IDF and BM25 will be investigated as baseline approaches. 
+
+### 6.2.2 Semantic Retrieval
+
+Semantic retreival uses embedding-based similarity to identify experiences athat are conceptually related to traveler intent.
+
+The initial similarity measure will be cosing similarity.
+
+### 6.2.3 Graph-Based Retrieval
+
+Graph-based retrieval identifies experiences using relationships represented in the travel experience knowledge graph.
+
+This approach supports queries involving destinations, attractions, activities, themes, and relationships between entities.
 
 ## 6.3 Candidate Aggregation and Hybrid Retrieval 
 
