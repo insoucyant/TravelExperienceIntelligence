@@ -252,7 +252,22 @@ Packages will be implemented incrementally according to development priorities.
 
 # 10. Proposed Technology Stack
 
+| Layer | Initial Technology |
+|---|---|
+| Programming language | Python |
+| Configuration | YAML |
+| Schema validation | Pydantic |
+| Data processing | Pandas |
+| Lexical retrieval | TF-IDF and BM25 |
+| LLM integration | OpenAI API through a provider abstraction |
+| Semantic embeddings | Sentence Transfomers |
+| Vector retrieval | NumPy initially, FAISS if required |
+| Knowledge graph | NetworkX |
+| Testing | Pytest |
+| Demonstration interface | Streamlit |
+| Version control | Git and Github | 
 
+Technology choices may be revised based on experimental findings and implementation requirements. 
 
 ---
 
