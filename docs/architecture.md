@@ -77,3 +77,24 @@ The TEI architecture consists of three major workflows:
 
 ---
 
+# 5. Offline Inventory Processing 
+
+The offline workflow transforms raw marketplace information into structured and searchable representations. 
+
+## 5.1 Data Ingestion 
+
+The data ingestion component loads travel experience information from supported data sources. 
+
+Initial sources will include independently generated synthetic data and suitable public datasets.
+
+The ingested data my contain:
+
+* Experience identifiers.
+* Experience titles and descriptons.
+* Destinations and attractions.
+* Pricing information.
+* Duration Information.
+* Languages.
+* Activity categories.
+* Customer reviews, where available.
+* Practical experience attributes. 
