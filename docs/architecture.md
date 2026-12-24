@@ -251,7 +251,18 @@ This approach supports queries involving destinations, attractions, activities, 
 
 ## 6.3 Candidate Aggregation and Hybrid Retrieval 
 
+Candidate experiences retrieved through different approaches are combined into a unified candidate set.
 
+The component is responsible for:
+
+* Candidate deduplication.
+* Retrieval source tracking.
+* Score or rank fusion.
+* Candidate selection.
+
+Rank-based fusion and normalized weighted score fusion may be evaluated as alternative approaches.
+
+The retrieval layer should support individual retrieval methods as well as hybrid combinations.
 
 ## 6.4 Constraint Validation 
 
@@ -264,8 +275,7 @@ Potential constraints include:
 * Maximum duration.
 * Required language.
 * Mobility requirements.
-
-Other explicitly stated mandatory requirements.
+* Other explicitly stated mandatory requirements.
 
 Each applicable constraint is evaluated using one of the following statuses:
 
