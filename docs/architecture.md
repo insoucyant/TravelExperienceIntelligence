@@ -211,6 +211,81 @@ The online workflow transforms a natural language traveler query into ranked and
 
 ---
 
+# 7. Scientific Evaluation Architecture
+
+
+
+---
+
+# 8. Component Architecture
+
+
+
+---
+
+# 9. Repository Organization
+
+The core application logic is organized under the src/travel_experience_intelligence package.
+
+The planned package structure is:
+
+* config/
+* schemas/
+* ingestion/
+* preprocessing/
+* llm/
+* knowledge_graph/
+* embeddings/
+* retrieval/
+* ranking/
+* recommendation/
+* rag/
+* evaluation/
+* pipelines/
+* utils/
+
+Additional repository directories contain configuration files, data, documentation, notebooks, tests, scripts, application interfaces, and generated artifacts.
+
+Packages will be implemented incrementally according to development priorities.
+
+---
+
+# 10. Proposed Technology Stack
+
+
+
+---
+
+# 11. Non-Functional Requirements
+
+## 11.1 Reliability
+
+The system must enforce mandatory constraints consistently and distinguish missing information from confirmed information.
+
+## 11.2 Reproducibility
+
+Experiments should record relevant configurations, dataset versions, model versions, and evaluation results.
+
+## 11.3 Maintainability
+
+Components should have clearly defined responsibilities, interfaces, and automated tests.
+
+## 11.4 Observability
+
+Relevant processing events, validation failures, model errors, execution times, and retrieval outcomes should be logged.
+
+## 11.5 Performance
+
+The architecture should support measurement of offline processing time and online query latency.
+
+## 11.6 Security and Privacy
+
+API credentials must not be committed to version control.
+
+The initial system must not use confidential customer information or proprietary employer or client assets.
+
+---
+
 # 12. Initial Implementation Scope
 
 TEI v1.0 will be implemented as a modular Python application.
