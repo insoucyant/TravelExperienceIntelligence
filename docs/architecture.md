@@ -209,6 +209,92 @@ The online workflow transforms a natural language traveler query into ranked and
 ## 6.1 Query Understanding 
 
 
+## 6.2 Candidate Retrieval
+
+
+## 6.3 Candidate Aggregation and Hybrid Retrieval 
+
+
+
+## 6.4 Constraint Validation 
+
+The constraint-validation component evaluates candidate experiences against mandatory traveler requirements.
+
+Potential constraints include:
+
+* Destination.
+* Maximum price.
+* Maximum duration.
+* Required language.
+* Mobility requirements.
+
+Other explicitly stated mandatory requirements.
+
+Each applicable constraint is evaluated using one of the following statuses:
+
+* Satisfied.
+* Violated.
+* Unknown.
+
+Experiences that violate mandatory constraints are excluded from the confirmed eligible candidate set.
+
+Experiences with unknown mandatory constraint information must not be presented as confirmed matches. They may be shown separately with appropriate uncertainty.
+
+Where supported, mandatory constraints may also be applied during candidate retrieval to improve efficiency and avoid losing eligible candidates through premature retrieval truncation.
+
+Final constraint validation remains mandatory.
+
+## 6.5 Ranking 
+
+The ranking component orders eligible candidates according to their relevance and suitability for the traveler. 
+
+Potential ranking signals include:
+
+* Lexical relevance.
+* Semantic similarity.
+* Graph-based relevance.
+* Traveler preference alignment.  
+* Experience quality indicators, where available.
+
+The initial implementation will use interpretable scoring methods. 
+
+More advanced supervised learning-to-rank approaches amy be considered in future verison when suitable training data becomes available.
+
+Mandatory constraints are treated as eligible conditions rather than ordinary ranking signals. 
+
+## 6.6 Explanation Generation 
+
+The explanation component communicates why specific experiences were recommended.
+
+Explanations may include:
+
+* Relevant traveler interests.
+* Matching experience attributes.
+* Satisfied constraints.
+* Supporting marketplace information.
+* Missing or uncertain information.
+
+Initial explanations may use deterministic templates.
+
+LLM-based explanation generation may subsequently be introduced to improve natural language fluency while retaining evidence grounding.
+
+The explanation component must not introduce unsupported claims.
+
+## 6.7 Response Construction 
+
+The response-construction component assembles the final system output. 
+
+The output includes:
+
+* Ranked travel experiences.
+* Relevance scores or ranking information.
+* Constraint satisfaction status.
+* Recommendation explanations.
+* Relevant uncertainties.
+* Supporting evidence, where applicable
+
+If no confirmed eligible experiences are available, the system should communicate this explicitly rather than silently relax mandatory constraints. 
+
 ---
 
 # 7. Scientific Evaluation Architecture
