@@ -211,6 +211,27 @@ The online workflow transforms a natural language traveler query into ranked and
 
 ---
 
+# 12. Initial Implementation Scope
+
+TEI v1.0 will be implemented as a modular Python application.
+
+The initial implementation will prioritize:
+
+* Synthetic travel experience data.
+* Lexical retreival baselines.
+* Semantic retrieval.
+* LLM-based structured extraction.
+* Knowledge graph construction.
+* Hybrid retrieval.
+* Deterministic constraint validation.
+* Interpretable ranking.
+* Evidence-grounded explanations. 
+* Comparative scientific evaluation.
+
+A distributed architecture, microservices, production-scale infrastructure, and complex agentic workflows are outside the initial implementation scope. 
+
+---
+
 # 13. Future Architectural Extensions
 
 Potential future extensions include:
