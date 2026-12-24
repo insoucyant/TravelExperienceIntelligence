@@ -98,3 +98,107 @@ The ingested data my contain:
 * Activity categories.
 * Customer reviews, where available.
 * Practical experience attributes. 
+
+## 5.2 Data Validation and Preprocessing 
+
+This component validates and standardizes the ingested data.
+
+Responsibilities include:
+
+* Schema validation. 
+* Missing value identification.
+* Text normalization. 
+* Duplicate identification. 
+* Attribute standardization. 
+* Data quality checks.
+
+Unknown attributes must remain explicitly distinguihable from negative or absent attributes.
+
+## 5.3 Lexical Representation 
+
+Travel experience titles, descriptions,and selected attributes are processed to support conventional information retrieval.
+
+The lexical represenattion will initially support:
+
+* Tokenization
+* Term frequency computation
+* TF-IDF
+* BM25 retrieval 
+
+This component establishes the conventional information retrieval baseline. 
+
+## 5.4 Semantic Representation 
+
+The embedding component converts travel experience information into numerical vector representations.
+
+These representations enable similarity computations between traveler queries and travel experiences beyond exact keyword matching.
+
+The component is responsible for:
+
+* Document embedding generation. 
+* Embedding persistence.
+* Embedding model configuration.
+* Vector index construction.
+* Embedding version management. 
+
+## 5.5 LLM-Based Information Extraction
+
+Large language models are used to extract structured information from unstructured experience descriptions and reviews.
+
+Potential extracted information includes:
+
+* Destinations.
+* Attractions.
+* Themes and interests.
+* Activity types.
+* Traveler suitability attributes.
+* Accessibility-related information.
+* Relationships between entities.
+
+Extracted information should be validated against predefined schemas.
+
+Where possible, extracted attributes should retain their supporting source text and provenance.
+
+Unsupported or ambiguous information should be marked as unknown rather than inferred as fact.
+
+## 5.6 Knowledge Graph Construction 
+
+The knowledge graph represents explicit relationships between travel-related entities. 
+
+Potentially entity types include:
+
+* Experience.
+* Destination.
+* Attraction.
+* Theme.
+* Activity.
+* Language. 
+
+Potentially relationship types include:
+
+* LOCATED_IN.
+* VISITS.
+* HAS_THEME.
+* HAS_ACTIVITY.
+* OFFERED_IN_LANGUAGE.
+
+Numerical and descriptive attributes, such as price, duration, and walking intensity, may be represented as node properties rather than an independent graph entities.
+
+The knowledge graph enables relationship-based retrieval and provides additional contextual signals for experience discovery. 
+
+The initial implementation will use as in-memory graph representation. 
+
+## 5.7 Offline Artifacts
+
+The offline workflow produces:
+
+* Validated experience datasets.
+* Lexical retreival representations.
+* Experience embeddings.
+* Vector index.
+* Knowledge graphs.
+* Extracted entities and relationship records.
+* Data quality reports.
+
+These artifacts are consumed by the online query-processing workflow. 
+
