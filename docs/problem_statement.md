@@ -119,6 +119,13 @@ The primary objective of Travel Experience Intelligence are to:
 
 # 06. Research Questions
 
+The project will investigate the following research questions:
+* **RQ1:** Does semantic retrieval improve relevance compared with keyword-based retrieval for natural language travel queries?
+* **RQ2:** Can knowledge graph relationships improve retrieval for queries involving multiple entities and contextual requirements?
+* **RQ3:** Does hybrid retireival outperform individual retrieval approaches?
+* **RQ4:** How effectively can large language models extract reliable structured information from travel descriptions and reviews?
+* **RQ5:** Can cosntraint-aware ranking improve recommendation quality without significantly reducing retrieval coverage? 
+* **RQ6:** How can recommendation explanations be grounded in available evidence while minimizing unsupported claims?
 
 
 ---
