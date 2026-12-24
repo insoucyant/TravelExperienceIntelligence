@@ -209,6 +209,23 @@ The online workflow transforms a natural language traveler query into ranked and
 ## 6.1 Query Understanding 
 
 
+---
+
+# 13. Future Architectural Extensions
+
+Potential future extensions include:
+
+* Learning-to-rank models.
+* Behavioral personalization.
+* Conversational query refinement.
+* Real-time inventory updates.
+* Dedicated vector databases.
+* Graph database integration.
+* Online experimentation.
+* Constraint-based itinerary optimization.
+* Agentic travel planning.
+
+These extensions will be considered only when justified by business requirements and demosntrated scientific value. 
 
 ---
 
