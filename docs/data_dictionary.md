@@ -80,3 +80,17 @@ An Experience represents an individual travel activity or marketplace listing th
 | review_count | integer | No | Number of customer reviews |
 | source_type | enum | Yes | Origin of the experience data |
 | source_reference | string | No | Reference to the original data source |
+
+## 4.3 Walking Intensity
+
+| Value | Description
+|---|---|
+| low | Minimal walking requirements |
+| moderate | Some sustained walking required |
+| high | Extensive walking or physically demanding movement |
+
+A null value indicates that walking intensity is unknown.
+
+Walking intensity is an approximate experience attribute and must not be treated as a guarantee of accessibility or suitability for a particular physical condition.
+
+## 
