@@ -25,3 +25,23 @@ The TEI data model follows the following principles:
 
 # 4. General Data Conventions
 
+| Data Element | Convention |
+|---|---|
+| Identifiers | Unique, stable strings |
+| Duration | Integer, expressed in minutes |
+| Price | Non-negative decimal monetary amount |
+| Currency | ISO 4217 currency code |
+| Language | ISO 639-1 language code where available  |
+| Boolean values | true or false |
+| Missing Inforamtion | null |
+| Timestamps | ISO 8601, UTC where applicable |
+| Text encoding | UTF-8 |
+| Enumerations |Standardized lower case values |
+
+A null value indicates that information is unknown or unavailable.
+
+For collection-valued attributes, null indicates that the collection is unknown, whereas an empty collection indicates that the contents are known to be empty.
+
+Missing values must not automatically be replaced with zero, false or empty strings.
+
+---
