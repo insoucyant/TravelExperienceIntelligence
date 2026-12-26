@@ -23,7 +23,7 @@ The TEI data model follows the following principles:
 
 --- 
 
-# 4. General Data Conventions
+# 3. General Data Conventions
 
 | Data Element | Convention |
 |---|---|
@@ -45,3 +45,38 @@ For collection-valued attributes, null indicates that the collection is unknown,
 Missing values must not automatically be replaced with zero, false or empty strings.
 
 ---
+
+# 4. Marketplace Experience
+
+## 4.1 Entity Definition 
+
+Entity name: Experience
+
+An Experience represents an individual travel activity or marketplace listing that can be retrieved and recommended to travelers. 
+
+## 4.2 Attributes 
+
+| Attribute | Data Type | Required | Description |
+|---|---|---|---|
+| experience_id | string | Yes |Unique experience identifier |
+| title | string | Yes |Experience title |
+| description | string | Yes | Original experience description |
+| destination | string | Yes | Primary destination |
+| country_code | string | No | ISO 3166-1 alpha-2 country code |
+| category | string | No | Primary experience category |
+| themes | list[string] | No | Themes associated with the experience |
+| attractions | list[string] No | Attractions included in the experience |
+| activities | list[string] | No | Activities performed during the experience |
+| duration_minutes | integer | No | Advertised experience duration |
+| price_amount | decimal | No | Advertised price |
+| currency | string | Conditional |Currency of the advertised price |
+| price_basis | enum | Conditional | Unit to which the price applies |
+| languages | list[string] | No | Available experience languages |
+| walking_intensity | enum | No | Approximate level of walking required |
+| wheelchair_accessible | boolean | No | Confirmed wheelchair accessibility |
+| group_type | enum | No | Experience group arrangement |
+| max_group_size | integer | No | Maximum advertised group size |
+| rating | float | No | Average customer rating on a five-point scale |
+| review_count | integer | No | Number of customer reviews |
+| source_type | enum | Yes | Origin of the experience data |
+| source_reference | string | No | Reference to the original data source |
