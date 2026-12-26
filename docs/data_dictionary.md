@@ -119,3 +119,45 @@ The initial synthetic dataset will use EUR and per-person pricing.
 | synthetic | Independently generated synthetic information |
 | public | Information obtained from an appropriately licensed public source |
 
+## 4.7 Validation Rules 
+
+* experience_id must be unique.
+* title and description must not be empty.
+* duration_minutes must be positive when available.
+* price_amount must be non-negative when available.
+* currency and price_basis must be available whenever price_amount is provided.
+* rating must be between 0 and 5 when available.
+* review_count must be non-negative.
+* max_group_size must be positive when available.
+* Enumeration values must belong to their defined domains.
+* Unknown attributes must remain explicitly distinguishable from confirmed attributes.
+
+## 4.8 Illustrative Record
+
+The following represents experience E002 from the illustrative business scenario.
+
+{
+  "experience_id": "E002",
+  "title": "Ancient Rome Electric Golf Cart Tour",
+  "description": "Discover historic Roman monuments, including the Colosseum and Pantheon, from the comfort of an electric golf cart. An English-speaking guide explains Roman history and architecture. The experience requires minimal walking.",
+  "destination": "Rome",
+  "country_code": "IT",
+  "category": "sightseeing",
+  "themes": ["history", "architecture"],
+  "attractions": ["Colosseum", "Pantheon"],
+  "activities": ["guided sightseeing", "golf cart tour"],
+  "duration_minutes": 150,
+  "price_amount": 90.0,
+  "currency": "EUR",
+  "price_basis": "per_person",
+  "languages": ["en"],
+  "walking_intensity": "low",
+  "wheelchair_accessible": null,
+  "group_type": null,
+  "max_group_size": null,
+  "rating": null,
+  "review_count": null,
+  "source_type": "synthetic",
+  "source_reference": "illustrative_use_case"
+}
+
