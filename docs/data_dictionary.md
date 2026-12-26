@@ -93,4 +93,29 @@ A null value indicates that walking intensity is unknown.
 
 Walking intensity is an approximate experience attribute and must not be treated as a guarantee of accessibility or suitability for a particular physical condition.
 
-## 
+## 4.4 Group Type
+
+| Value | Description |
+|---|---|
+| private | Experience reserved for one booking party |
+| small_group | Experience conducted in a small group |
+| shared_group | Experience conducted with multiple booking parties |
+
+## 4.5 Price Basis
+
+| Value | Description |
+|---|---|
+| per_person | Price applies to one participant |
+| per_group | Price applies to the entire booking group |
+
+Prices must only be compared when the currency and pricing basis are compatible.
+
+The initial synthetic dataset will use EUR and per-person pricing.
+
+## 4.6 Source Type
+
+| Value | Description |
+|---|---|
+| synthetic | Independently generated synthetic information |
+| public | Information obtained from an appropriately licensed public source |
+
