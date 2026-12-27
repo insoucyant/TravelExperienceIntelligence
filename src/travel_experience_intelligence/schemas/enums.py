@@ -1,0 +1,19 @@
+from enum import StrEnum
+
+class WalkingIntensity(StrEnum):
+    LOW = "low"
+    MODERATE = "moderate"
+    HIGH = "high"
+
+class GroupType(StrEnum):
+    PRIVATE = "private"
+    SMALL_GROUP = "small_group"
+    SHARED_GROUP = "shared_group"
+
+class PriceBasic(StrEnum):
+    PER_PERSON = "per_person"
+    PER_GROUP = "per_group"
+
+class SourceType(StrEnum):
+    SYNTHETIC = "sythetic"
+    PUBLIC = "public"
