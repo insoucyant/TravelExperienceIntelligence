@@ -10,10 +10,10 @@ class GroupType(StrEnum):
     SMALL_GROUP = "small_group"
     SHARED_GROUP = "shared_group"
 
-class PriceBasic(StrEnum):
+class PriceBasis(StrEnum):
     PER_PERSON = "per_person"
     PER_GROUP = "per_group"
 
 class SourceType(StrEnum):
-    SYNTHETIC = "sythetic"
+    SYNTHETIC = "synthetic"
     PUBLIC = "public"

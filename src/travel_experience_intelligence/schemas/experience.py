@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from travel_experience_intelligence.schemas.enums import (
     GroupType,
-    PriceBasic,
+    PriceBasis,
     SourceType,
     WalkingIntensity,
 )
@@ -86,7 +86,7 @@ class Experience(BaseModel):
     )
 
     # Data provenance
-    source_type = SourceType
+    source_type: SourceType
     source_reference: str | None = None
 
 
