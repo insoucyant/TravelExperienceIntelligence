@@ -6,7 +6,7 @@ from pydantic import ValidationError
 
 from travel_experience_intelligence.schemas import (
     Experience,
-    priceBasis,
+    PriceBasis,
     SourceType,
     WalkingIntensity,
 )
@@ -28,3 +28,15 @@ def valid_experience_data() -> dict:
         "languages": ["en"],
         "source_type": "synthetic",
     }
+
+def test_create_valid_experience(valid_experience_data):
+    experience = Experience(**valid_experience_data)
+
+    assert experience.experience_id == "E002"
+    assert experience.destination == "Rome",
+    assert experience.duration_minutes == 150,
+    assert experience.price_amount == Decimal("90.00")
+    assert experience.currency == "EUR",
+    assert experience.price_basis == PriceBasis.PER_PERSON,
+    assert experience.walking_intensity == WalkingIntensity.LOW
+    assert experience.source_type == SourceType.SYNTHETIC
