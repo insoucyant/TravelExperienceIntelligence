@@ -1,19 +1,30 @@
-from enum import StrEnum
+import json
+from decimal import Decimal
 
-class WalkingIntensity(StrEnum):
-    LOW = "low"
-    MODERATE = "moderate"
-    HIGH = "high"
+import pytest
+from pydantic import ValidationError
 
-class GroupType(StrEnum):
-    PRIVATE = "private"
-    SMALL_GROUP = "small_group"
-    SHARED_GROUP = "shared_group"
+from travel_experience_intelligence.schemas import (
+    Experience,
+    priceBasis,
+    SourceType,
+    WalkingIntensity,
+)
 
-class PriceBasic(StrEnum):
-    PER_PERSON = "per_person"
-    PER_GROUP = "per_group"
+@pytest.fixture
+def valid_experience_data() -> dict:
+    """Return a valid synthetic travel experience"""
 
-class SourceType(StrEnum):
-    SYNTHETIC = "sythetic"
-    PUBLIC = "public"
+    return{
+        "experience_id": "E002",
+        "title":  "Ancient Rome Electric Golf Cart Tour",
+        "description": "Discover Roman history with minimal walking.",
+        "destination": "Rome",
+        "duration_minutes": 150,
+        "price_amount": "90.00",
+        "currency": "EUR",
+        "price_basis": "per_person",
+        "walking_intensity": "low",
+        "languages": ["en"],
+        "source_type": "synthetic",
+    }
