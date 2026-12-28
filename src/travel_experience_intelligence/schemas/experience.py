@@ -50,3 +50,60 @@ class Experience(BaseModel):
         ge=0,
         allow_inf_nan=False,
     )
+
+    currency: str | None = Field(
+        default=None,
+        pattern=r"[A-Z]{3}$",
+    )
+
+    price_basis: PriceBasis | None = None 
+
+    # Language and accessibility 
+    languages: list[str] | None = None
+    walking_intensity: WalkingIntensity | None = None
+    wheelchair_accessible: bool | None = None
+
+    # Group attributes 
+    group_type: GroupType | None = None 
+
+    max_group_size: int | None = Field(
+        default=None,
+        gt=0,
+        strict=True
+    )
+
+    # Quality indicators 
+    rating: float | None = Field(
+        default=None,
+        ge=0,
+        le=5,
+    )
+
+    review_count: int | None = Field(
+        default=None,
+        ge=0,
+        strict=True,
+    )
+
+    # Data provenance
+    source_type = SourceType
+    source_reference: str | None = None
+
+
+    @model_validator(mode="after")
+    def validate_pricing(self) -> Self:
+        """Ensure that available prices have a currency and pricing basis."""
+
+        if self.price_amount is not None:
+            if self.currency is None:
+                raise ValueError(
+                    "Currency is required when price_amount is provided."
+                )
+
+            if self.price_amount is None:
+                raise ValueError(
+                    "Price basis is required when price_amount is provided."
+                )
+
+
+        return self 
