@@ -21,3 +21,10 @@ class PriceBasis(StrEnum):
 class SourceType(StrEnum):
     SYNTHETIC = "synthetic"
     PUBLIC = "public"
+
+
+class RetrievalMethod(StrEnum):
+    TFIDF = "tfidf"
+    BM25 = "bm25"
+    SEMANTIC = "semantic"
+    GRAPH = "graph"
