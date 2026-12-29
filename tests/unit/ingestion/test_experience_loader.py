@@ -39,4 +39,16 @@ def test_load_valid_experiences(tmp_path, valid_experience_data):
     assert experiences[0].experience_id == "E001"
     assert experiences[1].experience_id == "E002"
 
-    
+
+def test_duplicate_experience_ids(tmp_path, valid_experience_data):
+    file_path = tmp_path / "experiences.jsonl"
+
+    record = json.dumps(valid_experience_data)
+
+    file_path.write_text(
+        record + "\n" + record,
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="Duplicate experience ID"):
+        load_experiences(file_path)
