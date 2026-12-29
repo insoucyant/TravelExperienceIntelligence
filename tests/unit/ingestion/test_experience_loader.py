@@ -1,10 +1,10 @@
 import json
-from pathlib import Path 
 
-import pytest 
+import pytest
 
 from travel_experience_intelligence.ingestion import load_experiences
 from travel_experience_intelligence.schemas import Experience
+
 
 @pytest.fixture
 def valid_experience_data() -> dict:
@@ -17,6 +17,7 @@ def valid_experience_data() -> dict:
         "source_type": "synthetic",
     }
 
+
 def test_load_valid_experiences(tmp_path, valid_experience_data):
     file_path = tmp_path / "experiences.jsonl"
 
@@ -26,9 +27,7 @@ def test_load_valid_experiences(tmp_path, valid_experience_data):
     }
 
     file_path.write_text(
-        json.dumps(valid_experience_data)
-        + "\n"
-        + json.dumps(second_experience),
+        json.dumps(valid_experience_data) + "\n" + json.dumps(second_experience),
         encoding="utf-8",
     )
 
@@ -92,4 +91,17 @@ def test_blank_lines_are_skipped(tmp_path, valid_experience_data):
 
     assert len(experiences) == 1
 
-    
+
+def test_empty_file(tmp_path):
+    file_path = tmp_path / "experiences.jsonl"
+
+    file_path.write_text("", encoding="utf-8")
+
+    assert load_experiences(file_path) == []
+
+
+def test_file_not_found(tmp_path):
+    file_path = tmp_path / "nonexistent.jsonl"
+
+    with pytest.raises(FileNotFoundError):
+        load_experiences(file_path)
