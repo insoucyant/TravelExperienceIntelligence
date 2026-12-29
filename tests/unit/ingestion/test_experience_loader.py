@@ -80,3 +80,16 @@ def test_invalid_experience_attributes(tmp_path, valid_experience_data):
         load_experiences(file_path)
 
 
+def test_blank_lines_are_skipped(tmp_path, valid_experience_data):
+    file_path = tmp_path / "experiences.jsonl"
+
+    file_path.write_text(
+        "\n" + json.dumps(valid_experience_data) + "\n\n",
+        encoding="utf-8",
+    )
+
+    experiences = load_experiences(file_path)
+
+    assert len(experiences) == 1
+
+    
