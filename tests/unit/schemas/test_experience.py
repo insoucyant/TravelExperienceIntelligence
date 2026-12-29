@@ -152,4 +152,15 @@ def test_zero_price_is_allowed(valid_experience_data):
 
     assert experience.price_amount == Decimal("0")
 
+def test_unknown_and_empty_collections_are_distinct(
+        valid_experience_data,
+):
+    valid_experience_data["themes"] = None
+    valid_experience_data["attractions"] = []
+
+    experience = Experience(**valid_experience_data)
+
+    assert experience.themes is None
+    assert experience.attractions == []
+
 
