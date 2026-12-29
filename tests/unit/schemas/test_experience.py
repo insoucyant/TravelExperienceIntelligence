@@ -180,5 +180,18 @@ def test_unexpected_attribute(
         for error in errors
     )
 
-    
+
+def test_experience_serialization(valid_experience_data):
+    experience = Experience(**valid_experience_data)
+
+    serialized = json.loads(experience.model_dump_json())
+
+    assert serialized["experience_id"] == "E002"
+    assert serialized["walking_intensity"] == "low"
+    assert serialized["price_basis"] == "per_person"
+    assert serialized["source_type"] == "synthetic"
+    assert serialized["rating"] is None
+
+
+
 
