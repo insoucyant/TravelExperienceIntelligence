@@ -17,3 +17,26 @@ def valid_experience_data() -> dict:
         "source_type": "synthetic",
     }
 
+def test_load_valid_experiences(tmp_path, valid_experience_data):
+    file_path = tmp_path / "experiences.jsonl"
+
+    second_experience = {
+        **valid_experience_data,
+        "experience_id": "E002",
+    }
+
+    file_path.write_text(
+        json.dumps(valid_experience_data)
+        + "\n"
+        + json.dumps(second_experience),
+        encoding="utf-8",
+    )
+
+    experiences = load_experiences(file_path)
+
+    assert len(experiences) == 2
+    assert isinstance(experiences[0], Experience)
+    assert experiences[0].experience_id == "E001"
+    assert experiences[1].experience_id == "E002"
+
+    
