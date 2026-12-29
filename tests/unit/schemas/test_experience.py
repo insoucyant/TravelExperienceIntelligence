@@ -63,3 +63,53 @@ def test_missing_required_field(valid_experience_data, field_name):
         and error["type"] == "missing"
         for error in errors
     )
+
+
+def test_missing_optional_fields(valid_experience_data):
+    experience = Experience(**valid_experience_data)
+
+    assert experience.rating is None
+    assert experience.review_count is None
+    assert experience.wheelchair_accessible is None
+    assert experience.max_group_size is None
+    assert experience.themes is None 
+
+
+@pytest.mark.parametrize(
+    "field_name, invalid_value",
+    [
+        ("experience_id", ""),
+        ("title", ""),
+        ("description", "  "),
+        ("duration_minutes", -30),
+        ("duration_minutes", 0),
+        ("duration_minutes", 2.5),
+        ("price_amount", -10),
+        ("rating", -1),
+        ("rating", 6),
+        ("review_count", -1),
+        ("max_group_size", 0),
+        ("walking_intensity", "extreme"),
+        ("source_type", "unknown"),
+        ("price_basis", "per_hour"),
+        ("group_type", "invalid"),
+        ("country_code", "ITALY"),
+        ("currency", "EURO")
+    ]
+)
+def test_invalid_field_value(
+    valid_experience_data,
+    field_name,
+    invalid_value,
+):
+    valid_experience_data[field_name] = invalid_value
+
+    with pytest.raises(ValidationError) as exc_info:
+        Experience(**valid_experience_data)
+
+    errors = exc_info.value.errors()
+
+    assert any(
+        error["loc"] == (field_name,)
+        for error in errors
+    )
