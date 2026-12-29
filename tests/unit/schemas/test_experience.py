@@ -113,3 +113,23 @@ def test_invalid_field_value(
         error["loc"] == (field_name,)
         for error in errors
     )
+
+
+def test_price_without_currency(valid_experience_data):
+    valid_experience_data.pop("currency")
+
+    with pytest.raises(
+        ValidationError,
+        match="Currency is required",
+    ):
+        Experience(**valid_experience_data)
+
+
+def test_price_without_price_basis(valid_experience_data):
+    valid_experience_data.pop("price_basis")
+
+    with pytest.raises(
+        ValidationError,
+        match="Price basis is required",
+    ):
+        Experience(**valid_experience_data)
