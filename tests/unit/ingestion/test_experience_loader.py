@@ -52,3 +52,16 @@ def test_duplicate_experience_ids(tmp_path, valid_experience_data):
 
     with pytest.raises(ValueError, match="Duplicate experience ID"):
         load_experiences(file_path)
+
+
+def test_invalid_json(tmp_path):
+    file_path = tmp_path / "experiences.jsonl"
+
+    file_path.write_text(
+        "invalid json",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="Invalid experience at line 1"):
+        load_experiences(file_path)
+        
