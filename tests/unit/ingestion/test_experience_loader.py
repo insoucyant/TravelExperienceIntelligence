@@ -64,4 +64,19 @@ def test_invalid_json(tmp_path):
 
     with pytest.raises(ValueError, match="Invalid experience at line 1"):
         load_experiences(file_path)
-        
+
+
+def test_invalid_experience_attributes(tmp_path, valid_experience_data):
+    file_path = tmp_path / "experiences.jsonl"
+
+    valid_experience_data["duration_minutes"] = -30
+
+    file_path.write_text(
+        json.dumps(valid_experience_data),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="Invalid experience at line 1"):
+        load_experiences(file_path)
+
+
