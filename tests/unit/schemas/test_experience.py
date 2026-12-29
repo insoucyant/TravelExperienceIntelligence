@@ -145,4 +145,11 @@ def test_missing_price_is_allowed(valid_experience_data):
     assert experience.currency is None
     assert experience.price_basis is None
 
+def test_zero_price_is_allowed(valid_experience_data):
+    valid_experience_data["price_amount"] = 0
     
+    experience = Experience(**valid_experience_data)
+
+    assert experience.price_amount == Decimal("0")
+
+
