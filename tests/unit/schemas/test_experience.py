@@ -133,3 +133,16 @@ def test_price_without_price_basis(valid_experience_data):
         match="Price basis is required",
     ):
         Experience(**valid_experience_data)
+
+def test_missing_price_is_allowed(valid_experience_data):
+    valid_experience_data.pop("price_amount")
+    valid_experience_data.pop("currency")
+    valid_experience_data.pop("price_basis")
+
+    experience = Experience(**valid_experience_data)
+
+    assert experience.price_amount is None
+    assert experience.currency is None
+    assert experience.price_basis is None
+
+    
