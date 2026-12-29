@@ -40,3 +40,26 @@ def test_create_valid_experience(valid_experience_data):
     assert experience.price_basis == PriceBasis.PER_PERSON,
     assert experience.walking_intensity == WalkingIntensity.LOW
     assert experience.source_type == SourceType.SYNTHETIC
+
+@pytest.mark.parametrize(
+    "field_name",
+    [
+        "experience_id",
+        "title",
+        "description",
+        "destination",
+        "source_type",
+    ],
+)
+def test_missing_required_field(valid_experience_data, field_name):
+    valid_experience_data.pop(field_name)
+
+    with pytest.raises(ValidationError) as exc_info:
+        Experience(**valid_experience_data)
+
+    errors = exc_info.value.errors()
+    assert any(
+        error["loc"] == (field_name,)
+        and error["type"] == "missing"
+        for error in errors
+    )
