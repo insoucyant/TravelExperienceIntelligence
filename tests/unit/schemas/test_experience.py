@@ -164,3 +164,21 @@ def test_unknown_and_empty_collections_are_distinct(
     assert experience.attractions == []
 
 
+def test_unexpected_attribute(
+        valid_experience_data,
+):
+    valid_experience_data["unexpected_field"] = "invalid"
+
+    with pytest.raises(ValidationError) as exc_info:
+        Experience(**valid_experience_data)
+
+    errors = exc_info.value.errors()
+
+    assert any(
+        error["loc"] == "unexpected_field"
+        and error["type"] == "extra_forbidden"
+        for error in errors
+    )
+
+    
+
