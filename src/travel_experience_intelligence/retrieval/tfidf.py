@@ -84,4 +84,4 @@ class TfidfRetriever:
             if len(candidates) == top_k:
                 break 
 
-            return candidates
+        return candidates
