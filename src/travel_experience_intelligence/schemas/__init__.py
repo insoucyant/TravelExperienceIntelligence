@@ -1,9 +1,9 @@
 from travel_experience_intelligence.schemas.enums import (
     GroupType,
     PriceBasis,
+    RetrievalMethod,
     SourceType,
     WalkingIntensity,
-    RetrievalMethod
 )
 from travel_experience_intelligence.schemas.experience import Experience
 from travel_experience_intelligence.schemas.retrieval import (
@@ -11,14 +11,13 @@ from travel_experience_intelligence.schemas.retrieval import (
     RetrievalSignal,
 )
 
-
 __all__ = [
     "Experience",
     "GroupType",
     "PriceBasis",
+    "RetrievalCandidate",
+    "RetrievalMethod",
+    "RetrievalSignal",
     "SourceType",
     "WalkingIntensity",
-    "RetrievalMethod",
-    "RetrievalCandidate",
-    "RetrievalSignal",
 ]

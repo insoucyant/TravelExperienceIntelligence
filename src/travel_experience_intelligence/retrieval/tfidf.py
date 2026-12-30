@@ -1,5 +1,5 @@
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity 
+from sklearn.metrics.pairwise import cosine_similarity
 
 from travel_experience_intelligence.schemas import (
     Experience,
@@ -7,6 +7,7 @@ from travel_experience_intelligence.schemas import (
     RetrievalMethod,
     RetrievalSignal,
 )
+
 
 class TfidfRetriever:
     """Retreive travel experiences using TF-IDF and cosine similarity."""
@@ -24,21 +25,20 @@ class TfidfRetriever:
         )
 
         documents = [
-            f"{experience.title} {experience.description}"
-            for experience in self.experiences
+            f"{experience.title} {experience.description}" for experience in self.experiences
         ]
 
         self.document_vectors = self.vectorizer.fit_transform(documents)
 
     def search(
-            self,
-            query_id: str,
-            query: str,
-            top_k: int = 5,
+        self,
+        query_id: str,
+        query: str,
+        top_k: int = 5,
     ) -> list[RetrievalCandidate]:
         """Retrieve the top-k experiences mathcing the traveler query."""
 
-        if top_k <= 0 :
+        if top_k <= 0:
             raise ValueError("top_k must be positive.")
 
         query_vector = self.vectorizer.transform([query])
@@ -46,7 +46,7 @@ class TfidfRetriever:
         similarity_scores = cosine_similarity(
             query_vector,
             self.document_vectors,
-            ).flatten()
+        ).flatten()
 
         ranked_indices = sorted(
             range(len(self.experiences)),
@@ -54,12 +54,11 @@ class TfidfRetriever:
                 -similarity_scores[i],
                 self.experiences[i].experience_id,
             ),
-        ) 
+        )
 
         candidates: list[RetrievalCandidate] = []
 
         for index in ranked_indices:
-
             score = float(similarity_scores[index])
 
             if score <= 0:
@@ -82,6 +81,6 @@ class TfidfRetriever:
             candidates.append(candidate)
 
             if len(candidates) == top_k:
-                break 
+                break
 
         return candidates
