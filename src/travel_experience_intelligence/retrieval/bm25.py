@@ -77,3 +77,37 @@ class BM25Retriever:
             )
             for term, frequency in self.document_frequencies.items()
         }
+
+    def score_document(
+            self,
+            query_items: list[str],
+            document_index: int, 
+    ) -> float:
+        """Calculate the Best Matching 25 score for a single document."""
+
+        score = 0.0 
+        document_length = self.document_lengths[document_index]
+        term_frequencies = self.term_frequencies[document_index]
+
+        for term in dict.fromkeys(query_items):
+
+            frequency = term_frequencies.get(term, 0)
+
+            if frequency == 0:
+                continue 
+
+            numerator = frequency * (self.k1 + 1)
+
+            denominator = frequency + self.k1 * (
+                1
+                - self.b
+                + self.b
+                * document_length
+                / self.average_document_length
+            )
+
+            score += self.idf[term] * numerator / denominator
+
+        return score
+
+
