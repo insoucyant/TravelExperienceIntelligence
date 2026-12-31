@@ -110,4 +110,59 @@ class BM25Retriever:
 
         return score
 
+    def search(
+            self, 
+            query_id: str,
+            query: str,
+            top_k: int = 5,
+    ) -> list[RetrievalCandidate]:
+        """Retrieve the top-k experiences using BestMatching25."""
+
+        if top_k <= 0 :
+            raise ValueError("top_k must be positive.")
+
+        query_terms = self.analyzer(query)
+
+        scores = [
+            self.score_document(query_terms, index)
+            for index in range(self.corpus_size)
+        ]
+
+        ranked_indices = sorted(
+            range(self.corpus_size),
+            key=lambda i: (
+                -scores[i],
+                self.experiences[i].experience_id,
+            ),
+        )
+
+        candidates: list[RetrievalCandidate] = []
+
+        for index in ranked_indices:
+
+            score = scores[index]
+
+            if score <= 0:
+                continue
+
+            candidate = RetrievalCandidate(
+                query_id=query_id,
+                experience_id=self.experiences[index].experience_id,
+                retrieval_signal=[
+                    RetrievalSignal(
+                        method=RetrievalMethod.BM25,
+                        score=score,
+                        rank=len(candidates)+1
+                    )
+                ],
+            )
+
+            candidates.append(candidate)
+
+            if len(candidates) == top_k:
+                break
+
+            return candidates
+        
+
 
