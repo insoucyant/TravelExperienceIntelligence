@@ -1,0 +1,79 @@
+from collections import Counter
+from math import log1p
+
+from sklearn.feature_extraction.text import CountVectorizer 
+
+from travel_experience_intelligence.schemas import (
+    Experience, 
+    RetrievalCandidate,
+    RetrievalMethod,
+    RetrievalSignal,
+)
+
+class BM25Retriever:
+    """Retrieve travel experiences using BM25 relevance scoring."""
+
+    def __init__(
+            self,
+            experiences: list[Experience],
+            k1: float = 1.2,
+            b: float = 0.75,
+    ) -> None:
+
+        if not experiences:
+            raise ValueError("Experience inventory cannot be empty.")
+
+        if k1 <= 0:
+            raise ValueError("k1 must be positive.")
+
+        if not 0 <= b <= 1:
+            raise ValueError("b must be between 0 and 1.")
+
+        self.experiences = list(experiences)
+        self.k1 = k1
+        self.b = b
+
+        # Use the same text processing as TF-IDF.
+        self.analyzer = CountVectorizer(
+            lowercase=True,
+            stop_words="english",
+        ).build_analyzer()
+
+        documents = [
+            f"{experience.title} {experience.description}"
+            for experience in self.experiences
+        ]
+
+        self.tokenized_documents = [
+            self.analyzer(document)
+            for document in documents
+        ]
+
+        self.term_frequencies = [
+            Counter(document)
+            for document in self.tokenized_documents
+        ]
+
+        self.document_lengths = [
+            len(document)
+            for document in self.tokenized_documents
+        ]
+
+        self.corpus_size = len(self.experiences)
+
+        self.average_document_length(
+            sum(self.document_lengths) / self.corpus_size
+        )
+
+        self.document_frequencies: Counter[str] = Counter()
+
+        for document in self.tokenized_documents:
+            self.document_frequencies.update(set(document))
+
+        self.idf = {
+            term: log1p(
+                (self.corpus_size - frequency + 0.5)
+                / (frequency + 0.5)
+            )
+            for term, frequency in self.document_frequencies.items()
+        }
