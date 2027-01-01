@@ -34,3 +34,23 @@ def experiences() -> list[Experience]:
             source_type="synthetic",
         ),
     ]
+
+@pytest.fixture
+def retriever(experiences: list[Experience]) -> BM25Retriever:
+    return BN25Retriever(experiences=experiences)
+
+def test_retrieve_relevant_experiences(retriever):
+    results = retriever.search(
+        query_id="Q001",
+        query="Italian cooking",
+    )
+
+    assert len(results) == 1
+    assert results[0].experience_id == "E003"
+    assert results[0].query_id == "Q001"
+
+    signal = results[0].retrieval_signals[0]
+
+    assert signal.method == RetrievalMethod.BM25 
+    assert signal.rank == 1
+    assert signal.score > 0
