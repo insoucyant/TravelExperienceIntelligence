@@ -54,3 +54,26 @@ def test_retrieve_relevant_experiences(retriever):
     assert signal.method == RetrievalMethod.BM25 
     assert signal.rank == 1
     assert signal.score > 0
+
+
+def test_results_are_ranked_by_score(retriever):
+    results = retriever.search(
+        query_id="Q002",
+        query="Roman history",
+    )
+
+    assert len(results) == 2
+
+    scores = [
+        result.retrieval_signals[0].score
+        for result in results
+    ]
+
+    ranks = [
+        result.retrieval_signals[0].rank
+        for result in results
+    ]
+
+    assert scores == sorted(scores, reverse=True)
+    assert ranks == [1, 2]
+    assert results[0].experience_id == "E001"
