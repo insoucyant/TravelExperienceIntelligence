@@ -61,7 +61,7 @@ class BM25Retriever:
 
         self.corpus_size = len(self.experiences)
 
-        self.average_document_length(
+        self.average_document_length = (
             sum(self.document_lengths) / self.corpus_size
         )
 
@@ -148,7 +148,7 @@ class BM25Retriever:
             candidate = RetrievalCandidate(
                 query_id=query_id,
                 experience_id=self.experiences[index].experience_id,
-                retrieval_signal=[
+                retrieval_signals=[
                     RetrievalSignal(
                         method=RetrievalMethod.BM25,
                         score=score,
@@ -162,7 +162,7 @@ class BM25Retriever:
             if len(candidates) == top_k:
                 break
 
-            return candidates
+        return candidates
         
 
 
