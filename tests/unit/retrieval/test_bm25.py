@@ -77,3 +77,13 @@ def test_results_are_ranked_by_score(retriever):
     assert scores == sorted(scores, reverse=True)
     assert ranks == [1, 2]
     assert results[0].experience_id == "E001"
+
+    
+def test_top_k_limits_results(retriever):
+    results = retriever.search(
+        query_id="Q003",
+        query="history",
+        top_k=1,
+    )
+
+    assert len(results) == 1
