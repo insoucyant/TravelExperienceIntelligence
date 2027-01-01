@@ -37,7 +37,7 @@ def experiences() -> list[Experience]:
 
 @pytest.fixture
 def retriever(experiences: list[Experience]) -> BM25Retriever:
-    return BN25Retriever(experiences=experiences)
+    return BM25Retriever(experiences=experiences)
 
 def test_retrieve_relevant_experiences(retriever):
     results = retriever.search(
@@ -87,3 +87,16 @@ def test_top_k_limits_results(retriever):
     )
 
     assert len(results) == 1
+
+@pytest.mark.parametrize(
+    "query",
+    ["", "astronomy telescope"]
+)
+def test_no_matching_experiences(retriever, query):
+    results = retriever.search(
+        query_id="Q004",
+        query=query,
+    )
+
+    assert results == []
+    
